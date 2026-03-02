@@ -17,8 +17,7 @@ function App() {
 
   const backgroundMedia = [
     { type: "video", src: "/video1.mp4" },
-    { type: "image", src: "/photo1.jpeg" },
-   
+    { type: "image", src: "/photo1.jpg" },
   ];
 
   const startSurprise = () => {
@@ -64,7 +63,7 @@ function App() {
     }, 8000);
 
     return () => clearInterval(mediaInterval);
-  }, [videoFinished]);
+  }, [videoFinished, backgroundMedia.length]); // ✅ fixed: added backgroundMedia.length
 
   return (
     <div className="container">
