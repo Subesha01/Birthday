@@ -1,38 +1,171 @@
-.App {
-  text-align: center;
+/* Reset */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Main Container */
+.container {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1519681393784-6120267933ba")
+    no-repeat center center/cover;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dark Blur Overlay */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+ 
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Card */
+.card {
+  position: relative;
+  text-align: center;
   color: white;
+  z-index: 2;
+  padding: 40px;
+  border-radius: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Heading */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Button */
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff4e50, #f9d423);
+  color: white;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Message */
+.message {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  white-space: pre-wrap;
+}
+
+/* Glowing Text */
+.glow {
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px #ff4e50,
+               0 0 20px #ff4e50,
+               0 0 30px #f9d423;
+}
+
+/* Floating Hearts Container */
+.hearts-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Heart Shape */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(-45deg);
+  bottom: 0;
+  animation: floatUp 4s linear infinite;
+  left: calc(5% + 90% * var(--i));
+}
+
+/* Heart Circles */
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+/* Floating Animation */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(-45deg);
+    opacity: 1;
   }
-  to {
-    transform: rotate(360deg);
+  100% {
+    transform: translateY(-600px) rotate(-45deg);
+    opacity: 0;
   }
+}
+/* Background Video */
+.background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  
+  transition: opacity 1s ease-in-out;
+}
+.background-media {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity 1s ease-in-out;
+}
+.wish {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+.blurred-video {
+  filter: blur(8px);
 }
